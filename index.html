@@ -226,17 +226,6 @@ table.tb td.num{text-align:right;font-variant-numeric:tabular-nums}
 .thesbox input{flex:1;min-width:220px;border:1px solid var(--line);border-radius:9px;padding:10px 14px;font-size:14px;outline:0}
 .tsum{font-size:13px;color:var(--ink-3);margin-bottom:10px}
 
-/* 设计方案 */
-.doc{max-width:860px}
-.doc h2{font-size:22px;margin:34px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
-.doc h2:first-child{border-top:0;padding-top:0;margin-top:0}
-.doc h3{font-size:16px;margin:20px 0 6px;color:var(--blue)}
-.doc p{margin:9px 0;color:var(--ink-2);font-size:14.5px}
-.doc ul,.doc ol{color:var(--ink-2);font-size:14.5px;padding-left:22px;margin:8px 0}
-.doc li{margin:5px 0}
-.doc code{background:#eef2f6;border-radius:4px;padding:1px 5px;font-size:13px;color:var(--blue)}
-.doc .lead{font-size:15px;color:var(--ink);background:#fff;border-left:3px solid var(--gold);padding:12px 16px;margin:14px 0}
-
 footer{border-top:1px solid var(--line);padding:22px 0;color:var(--ink-3);font-size:12.5px}
 @media(max-width:960px){
   .nav-search{display:none}
@@ -275,7 +264,6 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--ink-3);font-s
       <a href="#/home" data-v="home">首页</a>
       <a href="#/browse" data-v="browse">项目库</a>
       <a href="#/stats" data-v="stats">统计</a>
-      <a href="#/design" data-v="design">设计方案</a>
     </nav>
     <div class="nav-search"><input id="navQ" type="search" placeholder="检索题名、关键词"></div>
   </div>
@@ -402,81 +390,6 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--ink-3);font-s
 </section>
 
 
-<!-- ===== 设计方案 ===== -->
-<section class="view" id="v-design">
-  <div class="wrap doc">
-    <h2>网站设计方案</h2>
-    <p class="lead">按信息架构的四个组件——组织系统、标记系统、导航系统、搜索系统——加上词表与元数据，逐层搭起来。四者不是并列的功能，而是同一个决定在不同层面的表达：先决定怎么分类，才有标签叫法；有了标签，才有导航；内容一多，才必须补搜索。</p>
-
-    <h2>用户与任务</h2>
-    <p>本平台的用户不是同质的，至少三类，任务差别很大：</p>
-    <ul>
-      <li><b>研究者与研究生</b>：已知条目查找（找某个批准号、某个负责人的课题），以及按主题探索（这一领域近年都在研究什么）。</li>
-      <li><b>课程同学与共建者</b>：按基金、年份、来源平台核对数据完整性，属于典型的精确检索。</li>
-      <li><b>评审与访客</b>：快速判断这个库靠不靠谱，看规模、口径、来源是否可回溯。</li>
-    </ul>
-    <p>对应两种信息行为：<b>已知条目查找</b>靠精确方案（年份、基金、项目类别）与搜索框；<b>探索式浏览</b>靠模糊方案（主题分类）与分面。两者必须同时成立，这也是首页同时放“搜索框”和“主题卡片”的原因。</p>
-
-    <h2>组织系统</h2>
-    <h3>组织方案</h3>
-    <ul>
-      <li><b>主题方案（主）</b>：按研究对象分八类，是导航骨架。它解决“我关心哪一类文化”的问题，粒度适合千条量级——太少分不开，太多点不动。</li>
-      <li><b>精确方案（辅）</b>：立项年份（时间）、资助层级与基金类型（等级）、项目类别（项目性质）、来源平台（机构）。这些值唯一、互斥、可排序，适合做筛选器而不是栏目。</li>
-      <li><b>学科与主体方案（辅）</b>：学科门类（知识归属）、依托单位类型（谁在做）、地域（归属地）。三者回答的是“谁在研究什么”，与主题维度正交，适合并列成分面。</li>
-      <li><b>技术方案（辅）</b>：数字化技术手段（人工智能、大数据、知识图谱等）取自关键词中的技术概念，用来把“研究对象”和“研究手段”拆开看。</li>
-      <li><b>任务方案（辅）</b>：按“写综述”“查经费”“找案例”组织入口，服务于目的明确的用户。</li>
-    </ul>
-    <h3>组织结构</h3>
-    <p>采用<b>层级结构 + 数据库（分面）结构</b>的混合：层级负责“从大到小”的浏览路径（主题 → 类 → 记录），分面负责“任意维度交叉”（主题 × 层级 × 年份 × 类别）。单一层级撑不住多维检索，纯数据库又缺少浏览的秩序感，所以两者并存，用同一份元数据驱动。</p>
-
-    <h2>标记系统</h2>
-    <ul>
-      <li><b>栏目名用用户语言</b>：叫“按研究主题进入”，不叫“多维分类导航”；叫“统计”，不叫“数据洞察”。</li>
-      <li><b>分类名保持内部一致</b>：八个类名在导航、卡片、筛选器、详情页里完全同字，不做缩写，否则统计口径会和界面标签脱节。</li>
-      <li><b>标签分层</b>：主题标签（绿）、关键词标签（褐）用不同色系，用户能分辨“这是分类”还是“这是检索词”。颜色之外还有位置差异——主题永远在前。</li>
-      <li><b>状态标签说清可信度</b>：已核验、转载来源、官方未公布以文字呈现，不靠颜色单独承载信息。</li>
-    </ul>
-
-    <h2>导航系统</h2>
-    <ul>
-      <li><b>全局导航</b>：首页 / 项目库 / 统计 / 设计方案，四档吸顶。控制在四个，是因为再多人就记不住了；词表不占导航位——它是检索的后台，不是给人读的栏目。</li>
-      <li><b>局部导航</b>：项目库左侧分面列出各值条数，条数随已选条件实时收敛（选中“艺术”后，基金类型只剩艺术类项目里的分布）；主题、年份这类值多的维度用下拉收进，不铺一屏；统计页的环形图同样可点——一级环片给“进项目库 / 看二级”两个去向，二级环片直接落到筛选结果，图和库是同一条路。</li>
-      <li><b>语境式导航</b>：结果卡片里的关键词可直接点开检索；详情页给“同主题其他项目”，不返回列表也能继续走；主题与二级主题的选择在上方以“浏览路径 ›”显示，点一下即可退档。</li>
-      <li><b>辅助导航</b>：筛选条件以胶囊回显，可单个撤销——用户必须随时知道自己在哪一层筛选里。</li>
-    </ul>
-
-    <h2>搜索系统</h2>
-    <p>1077 条、18 个年度、37 个来源平台，内容分散且持续扩充，导航无法覆盖全部查找路径，因此搜索是必要基础设施。</p>
-    <ul>
-      <li><b>检索字段</b>：题名、关键词、负责人、依托单位、来源平台、学科，多字段联合匹配。</li>
-      <li><b>词表扩展</b>：查“非遗”自动扩展“非物质文化遗产”“非物质文化”；查“古籍”连带“典籍、善本、刻本、写本”；查“短视频”连带“微短剧、新媒体”。页面会把扩展结果明示出来，不让用户猜为什么多出这些结果。</li>
-      <li><b>繁简映射</b>：输入繁体（數位、遺產、非物質）先转简体再匹配，港澳台记录因此可被找到。</li>
-      <li><b>结果呈现</b>：默认按年份倒序，卡片给题名、负责人、单位、基金、年份、主题与关键词——足够判断是否点开。排序给四种数据型方案：相关度（有检索词时）、年份新→旧、年份旧→新，以及按主题、按依托单位聚合（同类相邻，便于看团队与流派）。不做纯拼音排序，中文用户很少这样找东西。</li>
-      <li><b>结果带走</b>：当前筛选结果可一键导出 CSV，已选条件写进网址，链接发给同组同学打开就是同一屏结果。</li>
-      <li><b>零结果处理</b>：提示“去掉主题限制”或“换更宽的关键词”，而不是空白页。</li>
-    </ul>
-
-    <h2>词表与元数据</h2>
-    <ul>
-      <li><b>受控词表</b>：基金类型、资助层级、主题分类、项目类别四组取值封闭，不许自创写法。统一之前，“图书馆·情报与文献学”有多种写法，统计会分裂成多类。</li>
-      <li><b>同义词环</b>：50 个概念覆盖对象、技术、地域三个维度，每个概念挂一批非优选词；优选词只有一个，用于显示与统计。词表不单独设页面：用户不该先学一套词表再检索，扩展应当在他输入时就自动发生；词表本身放在配套 Excel 里，由共建组维护。</li>
-      <li><b>关键词生成</b>：对题名做词表匹配，先对象、后技术、再具体词与地域，每条 3—6 个；这是检索标签，不是学术判定。</li>
-      <li><b>元数据粒度</b>：一条记录对应一个立项课题，不拆章节、不并机构，保证“一条一个批准号”。</li>
-      <li><b>空缺即信息</b>：官方未公布的字段写“未公布”，不估算、不填零。</li>
-    </ul>
-
-    <h2>数据可视化</h2>
-    <p>图表不是装饰，也不该是死图。这个库的图只回答四个问题：规模怎么长起来的（年份）、钱从哪来（基金类型）、谁在做（单位类型与学科）、做什么（主题与关键词）。全部按项目库逐条记录统计，所以图上的每一片都能点回去看具体项目：一级环片先问“是看这一类，还是看它的二级”，二级环片直接落到筛选结果——图和库共用一套元数据，口径不会打架。</p>
-
-    <h2>页面与 URL</h2>
-    <ul>
-      <li><code>#/home</code> 首页；<code>#/browse</code> 项目库；<code>#/stats</code> 统计；<code>#/design</code> 设计方案。</li>
-      <li>记录地址用稳定标识：<code>#/item/PRJ-2026-0002</code>，由类型 + 年份 + 流水号构成，与题名无关——题名会改、会重、会有繁简差异，编号不会。</li>
-      <li>筛选状态写进地址参数，便于分享与回访，也便于后续做使用统计。</li>
-    </ul>
-  </div>
-</section>
-
 <div class="overlay" id="ov" onclick="closeSheet()"></div>
 <aside class="sheet" id="sheet">
   <div class="sh-head"><h2 id="shTitle">—</h2><button class="close" onclick="closeSheet()">×</button></div>
@@ -568,7 +481,7 @@ function route(){
   const [v,arg]=h.split("/");
   document.querySelectorAll(".view").forEach(x=>x.classList.remove("on"));
   document.querySelectorAll("#navLinks a").forEach(a=>a.classList.remove("on"));
-  const map={home:"v-home",browse:"v-browse",stats:"v-stats",design:"v-design"};
+  const map={home:"v-home",browse:"v-browse",stats:"v-stats"};
   const vid=map[v]||"v-home";
   $(vid).classList.add("on");
   const na=document.querySelector('#navLinks a[data-v="'+(map[v]?v:"home")+'"]'); if(na)na.classList.add("on");
